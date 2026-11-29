@@ -114,3 +114,7 @@ pwsh -NoProfile -File tools\test_product.ps1
 - 上游同步紀錄與水位請見 [docs/UPSTREAM.md](docs/UPSTREAM.md)。
 - 貢獻指南請見 [CONTRIBUTING.md](CONTRIBUTING.md)。
 - 安全回報請見 [SECURITY.md](SECURITY.md)。
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
