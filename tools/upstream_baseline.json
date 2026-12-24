@@ -19,7 +19,7 @@
     },
     {
       "item": "pr#936",
-      "head": "3c43510a8f19a11ca6ea8213fa382d64e895f57c",
+      "head": "ae622c194c46b2b369812fd8330fea5f842b8e80",
       "state": "open"
     },
     {
@@ -65,11 +65,6 @@
     {
       "item": "pr#965",
       "head": "0cb533b189147b65a4a9956cd8c649b3ab983b69",
-      "state": "open"
-    },
-    {
-      "item": "pr#968",
-      "head": "e7cbc42376c1a60c4a834dfa760c035f938fb3e5",
       "state": "open"
     },
     {
