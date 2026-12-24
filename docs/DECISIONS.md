@@ -967,3 +967,29 @@ Windows 11、Python 3.14.10，在專案 `.venv`（補裝 `pythainlp` 5.4.0 與 `
 ### 水位
 
 `tools/upstream_baseline.json`：`reviewed_through` `195eab2`→`fecb9a1e3cc23ef84de30b272059457a427f16f8`、`reviewed_pr_through` 885→925、`reviewed_issue_through` 880→917、`reviewed_date` 2026-11-10。Baseline 代表已審查，不代表已合併。
+
+## 2026-12-25 上游同步 `2e003e6`..`cdf36a0`（30 個提交）
+
+### 決策
+
+- **整批採用**，以三方合併引入，保留本 fork 既有修改。主要內容：Remotion 併行算圖互相覆蓋（#1000）、慢放片段提早結束變黑（#858）、配樂被截短（#1045、#919）、非整數影格率（#1046）、圖表與字幕重疊（#741）、年份軸顯示成「2.0K」（#922）、數學動畫的匯入允許清單（#1023）、Windows 媒體類型（#1024），以及三個 fal 供應商與 Meshy。
+- **衝突處理**
+  - `subtitle_gen.py`：上游已正式收下 #828，移除本 fork 先前提早移植的 `_join_tokens` 函式，改用上游版；只多保留日文假名也視為 CJK。中英文之間不再補空格，與上游一致。
+  - `bfl-api` 技能：保留本 fork 版本。上游新版會用指令讀出 `.env` 內的金鑰；本 fork 的規則是不讀、不顯示金鑰。
+  - `LineChart.tsx`：同時保留上游的年份修正與本 fork 的 `decimals` 設定。
+  - `README.md`：保留本 fork 版本，上游只改展示影片。
+- **本 fork 另外修正**
+  - `edit_decisions` schema 補上 `leftColor`、`rightColor`（本 fork 的比較卡片支援這兩個欄位，但 schema 會拒收）。
+  - 上游新測試在 Windows 會找不到 `npx`、以 cp950 讀檔而失敗，改用完整路徑與明確 UTF-8。
+  - `remotion-composer` 將鎖在 7.5.3 的 `semver` 覆寫為 7.8.6，`npm audit` 為 0。這是 Dependabot 無法自行更新的原因。
+- **宣告下限**：`torch` 2.0 → 2.13.0（目前最低且沒有已知弱點的版本，同一個主版本；2026-11-22 的例外結束）。Pillow 維持 10.0 的例外：連 13.0.0 都有一則尚無修正版的弱點（GHSA-rr9w-vmjp-9cg9，ImageMath），本 repo 沒有使用 ImageMath。
+- **開著的上游 PR／Issue**（PR 982–1112、Issue 978–1106）：只看標題分流，未逐一讀程式。新增供應商、語言文件與大型功能一律等上游合併。值得追的修正 #990（HyperFrames CLI 的 UTF-8）、#1032（配樂壓低音量）、#1058（字幕設定）、#1087（檔名含單引號）、#1088（首段無聲）尚未合併，等上游收下後隨同步引入。
+- Issue #984：OpenAI 將於 2027-01-06 停用 `gpt-4o-mini-tts`，本 fork 的 OpenAI TTS 預設值可能受影響，已列入 `ROADMAP.md`。
+
+### 驗證
+
+| 指令 | 結果 |
+| --- | --- |
+| `python -m pytest -q --ignore=tests/qa/test_08_end_to_end.py` | 3975 passed、19 skipped、10 failed、20 errors；失敗全數屬上列 schema 與 Windows 測試問題 |
+| 修正後重跑上述失敗的 10 個測試檔（含 Remotion 實際算圖） | 114 passed、1 skipped |
+| `remotion-composer`：`npx tsc --noEmit`、`npx remotion bundle`、`npm audit` | 通過、通過、0 個漏洞 |

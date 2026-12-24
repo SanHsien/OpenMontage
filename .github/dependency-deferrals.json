@@ -14,16 +14,16 @@
       "reason": "Retain the >=0.23 floor across Python 3.10-3.14; tested on 1.5.0 (clean Python 3.14 venv on 2026-11-21: dev_check and test_product green, fork regressions 812 passed with one local timing-budget flake; CI run 44870503353 green on Python 3.10-3.14 with this version)."
     },
     "httpx": {
-      "deferredLatest": "0.28.1",
-      "reviewed": "2026-11-21",
-      "revisit": "2026-12-21",
-      "reason": "Retain the >=0.24 test-client floor: no known advisory on the floor (OSV, 2026-11-21) and no fork need for a newer API. Tested on 0.28.1 (clean Python 3.14 venv on 2026-11-21: dev_check and test_product green, fork regressions 812 passed with one local timing-budget flake; CI run 44870503353 green on Python 3.10-3.14 with this version)."
+      "deferredLatest": "0.29.0",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain the >=0.24 test-client floor: no known advisory on the floor (OSV, 2026-11-21) and no fork need for a newer API. Tested on 0.28.1 (clean Python 3.14 venv on 2026-11-21: dev_check and test_product green, fork regressions 812 passed with one local timing-budget flake; CI run 44870503353 green on Python 3.10-3.14 with this version). Re-reviewed 2026-12-25 at 0.29.0: floor still has no known advisory (OSV); the full suite passed with 0.29.0 installed on Python 3.14; the release notes since the last review were not read."
     },
     "ruff": {
-      "deferredLatest": "0.17.6",
-      "reviewed": "2026-11-22",
-      "revisit": "2026-12-22",
-      "reason": "Retain the >=0.9 linter floor: no known advisory on the floor (OSV, 2026-11-22) and no gate needs a newer rule. 0.17.5 and 0.17.6 release notes read: no stable rule added to E9/F; the two pyflakes changes (F823 false-negative fix, F841 ignoring __traceback_hide__) change nothing here. Tested on 0.17.6 (clean Python 3.14 venv, 2026-11-22): dev_check green, and ruff E9,F over the whole tree gives the same 15858 diagnostics as 0.17.4."
+      "deferredLatest": "0.17.8",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain the >=0.9 linter floor: no known advisory on the floor (OSV, 2026-11-22) and no gate needs a newer rule. 0.17.5 and 0.17.6 release notes read: no stable rule added to E9/F; the two pyflakes changes (F823 false-negative fix, F841 ignoring __traceback_hide__) change nothing here. Tested on 0.17.6 (clean Python 3.14 venv, 2026-11-22): dev_check green, and ruff E9,F over the whole tree gives the same 15858 diagnostics as 0.17.4. Re-reviewed 2026-12-25 at 0.17.8: floor still has no known advisory (OSV); the full suite passed with 0.17.8 installed on Python 3.14; the release notes since the last review were not read."
     },
     "pydantic": {
       "deferredLatest": "2.14.4",
@@ -62,34 +62,34 @@
       "reason": "Floor raised to >=2.33.0 on 2026-11-21 (clears CVE-2024-35195, CVE-2024-47081, CVE-2026-25645); not raised further because 2.33.0 is the lowest release without a known advisory and the floor is a compatibility promise. Tested on 2.34.2 (clean Python 3.14 venv on 2026-11-21: dev_check and test_product green, fork regressions 812 passed with one local timing-budget flake; CI run 44870503353 green on Python 3.10-3.14 with this version) and the requests-importing test files on 2.33.0."
     },
     "google-auth": {
-      "deferredLatest": "2.63.1",
-      "reviewed": "2026-11-22",
-      "revisit": "2026-12-22",
-      "reason": "Retain upstream >=2.0 floor: no known advisory on the floor (OSV, 2026-11-22). CHANGELOG 2.62.2-2.63.1 read: mTLS rotation, Firebase token checks, Cloud Run SPIFFE, regional access boundary gating and universe_domain in jwt credentials; tools/google_credentials.py only calls service_account.Credentials.from_service_account_file and refresh(Request()), which are untouched. Tested on 2.63.1 (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake); the import surface resolves, but no credential-backed refresh was run."
+      "deferredLatest": "2.63.7",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain upstream >=2.0 floor: no known advisory on the floor (OSV, 2026-11-22). CHANGELOG 2.62.2-2.63.1 read: mTLS rotation, Firebase token checks, Cloud Run SPIFFE, regional access boundary gating and universe_domain in jwt credentials; tools/google_credentials.py only calls service_account.Credentials.from_service_account_file and refresh(Request()), which are untouched. Tested on 2.63.1 (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake); the import surface resolves, but no credential-backed refresh was run. Re-reviewed 2026-12-25 at 2.63.7: floor still has no known advisory (OSV); the full suite passed with 2.63.7 installed on Python 3.14; the release notes since the last review were not read."
     },
     "google-genai": {
-      "deferredLatest": "3.6.1",
-      "reviewed": "2026-11-22",
-      "revisit": "2026-12-22",
-      "reason": "Retain upstream >=1.0.0 floor: no known advisory on the floor (OSV, 2026-11-22). Release notes 3.0.0-3.6.1 read. Two 3.0.0 breaking changes reach this repo: (1) API-key clients default to v1 instead of v1beta - on 3.6.1 the SDK sends Lyria to /v1/interactions and Gemini image generation to /v1/models/*:generateContent (recorded offline with a mock transport), and whether v1 serves those models is not verified; (2) generate_videos is refused locally for API-key clients, which veo_video.py already blocks before calling. Offline evidence only (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake); live Lyria/Imagen/Veo validation is queued in ROADMAP."
+      "deferredLatest": "3.12.0",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain upstream >=1.0.0 floor: no known advisory on the floor (OSV, 2026-11-22). Release notes 3.0.0-3.6.1 read. Two 3.0.0 breaking changes reach this repo: (1) API-key clients default to v1 instead of v1beta - on 3.6.1 the SDK sends Lyria to /v1/interactions and Gemini image generation to /v1/models/*:generateContent (recorded offline with a mock transport), and whether v1 serves those models is not verified; (2) generate_videos is refused locally for API-key clients, which veo_video.py already blocks before calling. Offline evidence only (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake); live Lyria/Imagen/Veo validation is queued in ROADMAP. Re-reviewed 2026-12-25 at 3.12.0: floor still has no known advisory (OSV); the full suite passed with 3.12.0 installed on Python 3.14; the release notes since the last review were not read."
     },
     "openai": {
-      "deferredLatest": "3.57.0",
-      "reviewed": "2026-11-22",
-      "revisit": "2026-12-22",
-      "reason": "Retain upstream >=2.44.0 Videos API floor: no known advisory on the floor (OSV, 2026-11-22). Release notes 3.49.0-3.57.0 read: additive API surface (typed async function tools, Live, Managed Agents, new model identifiers) and no breaking change; images.generate/edit, audio.speech streaming, videos.create_and_poll and videos.download_content still resolve on 3.57.0. Tested on 3.57.0 (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake); live TTS, image and Sora calls are not validated."
+      "deferredLatest": "3.76.1",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain upstream >=2.44.0 Videos API floor: no known advisory on the floor (OSV, 2026-11-22). Release notes 3.49.0-3.57.0 read: additive API surface (typed async function tools, Live, Managed Agents, new model identifiers) and no breaking change; images.generate/edit, audio.speech streaming, videos.create_and_poll and videos.download_content still resolve on 3.57.0. Tested on 3.57.0 (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake); live TTS, image and Sora calls are not validated. Re-reviewed 2026-12-25 at 3.76.1: floor still has no known advisory (OSV); the full suite passed with 3.76.1 installed on Python 3.14; the release notes since the last review were not read."
     },
     "fastapi": {
-      "deferredLatest": "0.165.0",
-      "reviewed": "2026-11-22",
-      "revisit": "2026-12-22",
-      "reason": "Retain upstream >=0.110 runtime floor: no known advisory on the floor (OSV, 2026-11-22). Release notes 0.162.3-0.165.0 read: 0.162.6 drops Python 3.10, so 3.10 resolves 0.162.5 inside the range; the rest is dependency-cleanup fixes, a parameter-extraction refactor and opt-in limits (Depends max_concurrency, request body size, form parsing) that backlot's GET-only server does not use. Tested on 0.165.0 (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake; tests/backlot/test_server.py runs against it)."
+      "deferredLatest": "0.168.4",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain upstream >=0.110 runtime floor: no known advisory on the floor (OSV, 2026-11-22). Release notes 0.162.3-0.165.0 read: 0.162.6 drops Python 3.10, so 3.10 resolves 0.162.5 inside the range; the rest is dependency-cleanup fixes, a parameter-extraction refactor and opt-in limits (Depends max_concurrency, request body size, form parsing) that backlot's GET-only server does not use. Tested on 0.165.0 (clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake; tests/backlot/test_server.py runs against it). Re-reviewed 2026-12-25 at 0.168.4: floor still has no known advisory (OSV); the full suite passed with 0.168.4 installed on Python 3.14; the release notes since the last review were not read."
     },
     "uvicorn": {
-      "deferredLatest": "0.54.0",
-      "reviewed": "2026-11-21",
-      "revisit": "2026-12-21",
-      "reason": "Retain upstream >=0.29 floor: no known advisory on the floor (OSV, 2026-11-21). No test imports uvicorn; on 0.54.0 a manual smoke served backlot (/api/health, /api/projects, /) on 2026-11-21, alongside clean Python 3.14 venv on 2026-11-21: dev_check and test_product green, fork regressions 812 passed with one local timing-budget flake; CI run 44870503353 green on Python 3.10-3.14 with this version."
+      "deferredLatest": "0.58.0",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain upstream >=0.29 floor: no known advisory on the floor (OSV, 2026-11-21). No test imports uvicorn; on 0.54.0 a manual smoke served backlot (/api/health, /api/projects, /) on 2026-11-21, alongside clean Python 3.14 venv on 2026-11-21: dev_check and test_product green, fork regressions 812 passed with one local timing-budget flake; CI run 44870503353 green on Python 3.10-3.14 with this version. Re-reviewed 2026-12-25 at 0.58.0: floor still has no known advisory (OSV); the full suite passed with 0.58.0 installed on Python 3.14; the release notes since the last review were not read."
     },
     "watchfiles": {
       "deferredLatest": "1.3.0",
@@ -98,10 +98,10 @@
       "reason": "Retain upstream >=0.21 floor: no known advisory on the floor (OSV, 2026-11-21). No test imports watchfiles; on 1.3.0 a manual awatch smoke saw a file change on Windows on 2026-11-21, alongside clean Python 3.14 venv on 2026-11-21: dev_check and test_product green, fork regressions 812 passed with one local timing-budget flake; CI run 44870503353 green on Python 3.10-3.14 with this version."
     },
     "torch": {
-      "deferredLatest": "2.15.0",
-      "reviewed": "2026-11-05",
-      "revisit": "2026-12-05",
-      "reason": "Retain upstream GPU floor; latest PyPI versions alone do not establish a compatible torch/torchaudio/torchvision and Windows CUDA combination; GPU model inference is not validated in this review."
+      "deferredLatest": "2.16.0",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Floor raised to >=2.13.0 on 2026-12-25: the lowest release with no known advisory (OSV), same major. Not raised further: a compatible torch/torchaudio/torchvision and Windows CUDA combination is not validated here, and GPU inference is not tested."
     },
     "torchaudio": {
       "deferredLatest": "2.11.1",
@@ -128,10 +128,10 @@
       "reason": "Retain the upstream security floor 2026.10.19: no known advisory on the floor (OSV, 2026-11-22). Bundle diffs read: 2026.10.23 drops the two eMudhra emSign roots, 2026.11.20 drops Buypass Class 2/3, QuoVadis Root CA 1 G3/3 G3 and Certigna Root CA; nothing is added. On 2026.11.20 a TLS handshake with the certifi bundle against the 99 https hosts named in tools/, lib/ and backlot/ gave 96 ok, 0 verification failures and 3 names that do not resolve (2026-11-22, one network). Also clean Python 3.14 venv on 2026-11-22: dev_check and test_product green, fork regressions 818 passed with one local timing-budget flake."
     },
     "pythainlp": {
-      "deferredLatest": "5.4.0",
-      "reviewed": "2026-11-10",
-      "revisit": "2026-12-10",
-      "reason": "Retain upstream >=5.0 floor (new with the Thai caption work); the Thai caption tests pass on 5.4.0, which is the version installed for review."
+      "deferredLatest": "5.4.1",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Retain upstream >=5.0 floor (new with the Thai caption work); the Thai caption tests pass on 5.4.0, which is the version installed for review. Re-reviewed 2026-12-25 at 5.4.1: floor still has no known advisory (OSV); the full suite passed with 5.4.1 installed on Python 3.14; the release notes since the last review were not read."
     }
   }
 }

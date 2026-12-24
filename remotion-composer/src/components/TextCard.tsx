@@ -5,6 +5,7 @@ interface TextCardProps {
   fontSize?: number;
   color?: string;
   backgroundColor?: string;
+  /** Headline font stack; defaults to Inter. */
   fontFamily?: string;
 }
 

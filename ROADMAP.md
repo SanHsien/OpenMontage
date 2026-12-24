@@ -11,17 +11,18 @@
 ## 近期：可以直接動手
 | 項目 | 為什麼 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
+| 處理 OpenAI TTS 預設模型停用 | 上游 Issue #984 回報 `gpt-4o-mini-tts` 將於 2027-01-06 停用，`tools/audio/openai_tts.py` 預設用它 | 先查 OpenAI 停用公告；屬實就換可用模型或把選擇順序讓給其他供應商，並更新測試 | Claude | `tools/audio/openai_tts.py:79`、上游 Issue #984 |
 
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
 | 重評 2026-11-24 延後的上游項目 | baseline 監看的 PR head／狀態變動，或本次決策表的實際需求／缺陷觸發；Kling MCP #944 與 Parallel search #961 依需求及前置條件觸發 | 依 [docs/DECISIONS.md](docs/DECISIONS.md) 本次逐筆條件重現、測試、採用或續延；#970 必須先通過技能包靜態稽核才可安裝；任何修正先紅後綠，Windows gate 通過 | Codex | [tools/upstream_baseline.json](tools/upstream_baseline.json) 的 monitored 與本次決策表 |
-| 重評 Pillow 與 torch 下限的例外 | 上游調高對應下限、Pillow 或 torch 出現可用的修正版本資訊，或 2026-12-21（先到者） | 重查 OSV；有乾淨且不跳主版本的下限就調高，並在乾淨環境測該下限、`tools/dev_check.ps1` 與 `tools/test_fork_regressions.ps1` 通過；否則更新例外理由與日期 | Codex 執行 | [docs/DECISIONS.md](docs/DECISIONS.md)（2026-11-22：「其餘四筆宣告下限」） |
+| 重評 Pillow 下限的例外 | 上游調高下限，或 GHSA-rr9w-vmjp-9cg9 出現修正版 | 重查 OSV；有乾淨且不跳主版本的下限就調高並跑 `tools/dev_check.ps1`；否則更新例外理由 | Claude | [docs/DECISIONS.md](docs/DECISIONS.md)（2026-12-25） |
 | 驗證語料 Dependabot 排除設定 | 語料依賴再次收到安全公告 | 查該目錄的 Dependabot job，確認不再產生 `update_files` 失敗；若設定未生效，修正後重驗且保留 composer 的安全更新 | Codex | [docs/DECISIONS.md:449](docs/DECISIONS.md) |
 | 驗證 google-genai 3.x 在 API key 模式的 `v1` 預設 | 維護者提供 Gemini API key 並同意費用；或有人回報 Lyria／Gemini 圖片在 google-genai 3.x 失敗 | 在 google-genai 3.x 用 API key 各跑一次 `google_music`（`lyria-3.5`、`lyria-3-pro-preview`）與 `google_imagen` 的 Gemini 圖片路徑；失敗就在 `tools/google_credentials.py` 的 `get_genai_client` 明確指定能用的 `api_version` 並補離線回歸；順帶把 Veo 的 `generate_videos(prompt=, image=)` 改成 `source` 參數 | 維護者 | [docs/DECISIONS.md](docs/DECISIONS.md)（2026-11-22：google-genai 3.0.0 的兩項 breaking change，含離線記錄到的 `/v1/interactions` 路徑） |
 | 驗證 OpenAI 工具實際呼叫 | 維護者提供測試帳戶並同意費用 | 用一組最小素材驗證 TTS、圖片與影片所需路徑，核對輸出與成本；離線回歸 gate 通過 | 維護者 | [docs/DECISIONS.md:481](docs/DECISIONS.md) |
-| 重評慢速剪輯與 PyAV 相容修正 | 上游合併相應修正，或本機重現慢速截斷／新版 PyAV 錯誤 | 先用真實慢速片段或轉錄輸入重現，再做最小修正；避免全域替換 PyAV 函式；相關回歸與 Windows gate 通過 | Codex | [docs/DECISIONS.md:410](docs/DECISIONS.md)；上游 #858、#859 |
-| 重評 2026-11-10 延後的上游修正 | 上游合併 #891、#899、#912、#918–#922、#924、#925，或本機遇到混音卡住、小數 KPI、年份刻度、卡片字型不一致 | 先在本機重現缺陷，再取上游版本或最小重做；附先紅後綠測試，`tools/dev_check.ps1` 與 `tools/test_fork_regressions.ps1` 通過 | Codex | [docs/DECISIONS.md:593](docs/DECISIONS.md)（逐項觸發條件見該節 PR／Issue 軸） |
+| 重評 PyAV 相容修正 | 上游合併 #859，或本機重現新版 PyAV 錯誤 | 先用真實轉錄輸入重現，再做最小修正；避免全域替換 PyAV 函式 | Claude | [docs/DECISIONS.md:410](docs/DECISIONS.md) |
+| 重評還沒合併的上游修正 | 上游合併 #891、#899、#990、#1032、#1058、#1087、#1088，或本機遇到對應缺陷 | 隨上游同步引入；要提前移植就附先紅後綠測試 | Claude | [docs/DECISIONS.md](docs/DECISIONS.md)（2026-12-25） |
 | 重評依賴延後紀錄 | `.github/dependency-deferrals.json` 的 revisit 到期或 freshness 提醒新版 | 在乾淨環境測新版；`tools/dev_check.ps1` 與 `tools/test_fork_regressions.ps1` 通過，採用或續延有理由 | Codex | [docs/DECISIONS.md](docs/DECISIONS.md)（2026-11-05：八筆續延；雲端與 GPU 實測限制見裁決） |
 
 ## 刻意不做

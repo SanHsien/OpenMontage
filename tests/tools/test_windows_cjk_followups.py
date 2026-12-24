@@ -15,7 +15,7 @@ import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
-from tools.subtitle.subtitle_gen import SubtitleGen, _join_tokens
+from tools.subtitle.subtitle_gen import SubtitleGen
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -98,12 +98,15 @@ def test_video_compose_text_subprocess_calls_decode_utf8():
 
 
 def test_join_tokens_keeps_cjk_words_together():
-    assert _join_tokens(["人", "工", "智", "能"]) == "人工智能"
-    assert _join_tokens(["Hello", " world"]) == "Hello world"
-    # A Latin word next to CJK keeps its space; CJK run stays joined.
-    assert _join_tokens(["AI", "人工", "很", "好"]) == "AI 人工很好"
+    join = SubtitleGen._join_tokens
+    assert join(["人", "工", "智", "能"]) == "人工智能"
+    assert join(["Hello", " world"]) == "Hello world"
+    # Same rule as upstream #828: no space on either side of a CJK token.
+    assert join(["AI", "人工", "很", "好"]) == "AI人工很好"
+    # Fork addition: kana counts as CJK.
+    assert join(["ひ", "ら", "が", "な"]) == "ひらがな"
     # Karaoke markup does not hide the CJK boundary.
-    assert _join_tokens(["<b>人</b>", "工"]) == "<b>人</b>工"
+    assert join(["人", "工"], ["<b>人</b>", "工"]) == "<b>人</b>工"
 
 
 def test_cues_and_srt_do_not_space_out_chinese_characters():
