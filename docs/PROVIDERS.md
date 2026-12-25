@@ -1073,6 +1073,8 @@ Google TTS offers 700+ voices across 50+ languages. Voice names follow the patte
 
 #### TTS Pricing
 
+> **Shuts down on January 6, 2027.** OpenAI is [removing](https://developers.openai.com/api/docs/deprecations) all three models below, and the replacement it names (`gpt-realtime-2.1-mini`) does not support the speech endpoint. From that day `openai_tts` reports itself unavailable and `tts_selector` picks another provider. Image generation is not affected. A compatible server set through `OPENAI_BASE_URL` keeps working.
+
 | Model | Price per 1M characters |
 |-------|------------------------|
 | tts-1 | $15.00 |

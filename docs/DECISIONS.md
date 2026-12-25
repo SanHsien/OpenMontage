@@ -994,3 +994,11 @@ Windows 11、Python 3.14.10，在專案 `.venv`（補裝 `pythainlp` 5.4.0 與 `
 | `python -m pytest -q --ignore=tests/qa/test_08_end_to_end.py` | 3975 passed、19 skipped、10 failed、20 errors；失敗全數屬上列 schema 與 Windows 測試問題 |
 | 修正後重跑上述失敗的 10 個測試檔（含 Remotion 實際算圖） | 114 passed、1 skipped |
 | `remotion-composer`：`npx tsc --noEmit`、`npx remotion bundle`、`npm audit` | 通過、通過、0 個漏洞 |
+
+## 2026-12-26：OpenAI 語音模型 2027-01-06 停用（上游 Issue #984）
+
+- **查證**：[OpenAI 停用公告](https://developers.openai.com/api/docs/deprecations)列出 `tts-1`、`tts-1-hd`、`gpt-4o-mini-tts` 全部在 2027-01-06 停用，建議改用 `gpt-realtime-2.1-mini`；該模型的說明頁寫明不支援 `v1/audio/speech`，所以換模型名稱沒有用。
+- **決定**：停用當天（UTC）起，`openai_tts` 回報不可用，`tts_selector` 自動改選其他供應商；直接呼叫時回一句說明，不送出請求。`OPENAI_BASE_URL` 指向其他相容伺服器時不受影響。
+- **沒做**：改接 Realtime API。那是另一種連線方式與計價，本 repo 已有十多個語音供應商，等上游決定。
+- **重看條件**：上游為 #984 選定做法，或 OpenAI 改期。改期時更新 `tools/audio/openai_tts.py` 的 `SPEECH_SHUTDOWN`。
+- **驗證**：新增 `tests/tools/test_openai_tts_shutdown.py`。沒有用真實金鑰呼叫 OpenAI。

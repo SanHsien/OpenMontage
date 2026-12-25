@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import os
 import time
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from tools.base_tool import (
     BaseTool,
@@ -19,6 +21,22 @@ from tools.base_tool import (
     ToolStatus,
     ToolTier,
 )
+
+# OpenAI shuts down every model on v1/audio/speech (tts-1, tts-1-hd, gpt-4o-mini-tts) on this
+# day, and the listed replacement, gpt-realtime-2.1-mini, does not support that endpoint.
+# https://developers.openai.com/api/docs/deprecations
+SPEECH_SHUTDOWN = date(2027, 1, 6)
+
+
+def _today() -> date:
+    return datetime.now(timezone.utc).date()
+
+
+def _speech_retired() -> bool:
+    """True once OpenAI's own speech endpoint is gone; compatible servers are unaffected."""
+    host = urlsplit(os.environ.get("OPENAI_BASE_URL", "")).hostname or "api.openai.com"
+    is_openai = host == "api.openai.com" or host.endswith(".api.openai.com")
+    return is_openai and _today() >= SPEECH_SHUTDOWN
 
 
 class OpenAITTS(BaseTool):
@@ -115,7 +133,7 @@ class OpenAITTS(BaseTool):
     user_visible_verification = ["Listen to generated audio for intelligibility and tone"]
 
     def get_status(self) -> ToolStatus:
-        if os.environ.get("OPENAI_API_KEY"):
+        if os.environ.get("OPENAI_API_KEY") and not _speech_retired():
             return ToolStatus.AVAILABLE
         return ToolStatus.UNAVAILABLE
 
@@ -129,6 +147,15 @@ class OpenAITTS(BaseTool):
     def execute(self, inputs: dict[str, Any]) -> ToolResult:
         if not os.environ.get("OPENAI_API_KEY"):
             return ToolResult(success=False, error="No OpenAI API key. " + self.install_instructions)
+        if _speech_retired():
+            return ToolResult(
+                success=False,
+                error=(
+                    f"OpenAI shut down its speech models on {SPEECH_SHUTDOWN.isoformat()}. "
+                    "Use another provider through tts_selector, such as piper_tts, "
+                    "elevenlabs_tts or google_tts."
+                ),
+            )
 
         start = time.time()
         try:
