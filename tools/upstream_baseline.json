@@ -2,8 +2,8 @@
   "repo": "https://github.com/OpenMontageInc/OpenMontage.git",
   "branch": "main",
   "reviewed_through": "cdf36a075870201b164c1d865c00dbf7243c9ac0",
-  "reviewed_date": "2026-12-25",
-  "reviewed_pr_through": 1112,
+  "reviewed_date": "2026-12-26",
+  "reviewed_pr_through": 1117,
   "reviewed_issue_through": 1106,
   "decision_log": "docs/DECISIONS.md",
   "monitored": [
